@@ -408,8 +408,6 @@ int main() {
 | `box.accept(value)` | `U = int&` (deduced) | `int&` | Yes |
 | `box.accept(20)` | `U = int` (deduced) | `int&&` | Yes |
 
-In `Box<int&>::set`, no template deduction happens at the call site because `T` is already fixed as `int&`. Reference collapsing turns `T&&` (`int& &&`) into `int&` when the specialization is instantiated. As a result, `set` accepts lvalues even though its parameter is not a forwarding reference.
-
 ### Forwarding with `auto&&`
 
 For ordinary expression initializers, `auto&&` follows the same deduction principle as a forwarding reference parameter.
