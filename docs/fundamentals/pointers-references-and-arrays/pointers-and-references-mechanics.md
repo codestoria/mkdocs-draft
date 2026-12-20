@@ -519,13 +519,13 @@ local_alias:
     ret
 ```
 
-In `read_pointer`, the caller supplies the address stored in `p`. In `read_reference`, the caller supplies the address of the integer bound to `r`. Both addresses arrive in `rdi` under this calling convention. Both functions need the same operation, so `mov eax, DWORD PTR [rdi]` loads the four-byte integer at that address into the return register `eax`.
+In `read_pointer`, the caller passes the pointer value. In `read_reference`, the caller passes the address of the integer bound to `r`. Under this calling convention, the address arrives in `rdi` in both cases. The instruction `mov eax, DWORD PTR [rdi]` loads the four-byte integer at that address into the return register `eax`.
 
-The two functions compile to the same load instruction, but their parameter types impose different requirements on callers. A caller can pass `nullptr` to `read_pointer`, though dereferencing it inside the function would cause undefined behavior. In contrast, `read_reference` requires its argument to bind to an `int` object.
+Despite generating identical instructions, the two functions impose different requirements on callers. Passing `nullptr` to `read_pointer` is well-formed, but dereferencing it inside the function causes undefined behavior. The parameter of `read_reference`, on the other hand, must bind to an `int` object.
 
-In `local_alias`, the compiler already knows that `ref` names `value` and that `value` is `42`. At `-O2` it can fold `ref + 1` into `43`. The instruction `mov eax, 43` places the constant in the return register. Neither local needs a stack slot in this version.
+In `local_alias`, the compiler knows that `ref` names `value` and that `value` is `42`. At `-O2`, it can fold `ref + 1` into the constant `43` and return it directly with `mov eax, 43`. Neither local needs a stack slot in this version.
 
-Try `-O0` to see whether your compiler keeps additional stack slots. Exact output depends on the compiler, options, architecture, and ABI. Windows x64, for example, uses different argument registers.
+Try compiling with `-O0` to see whether the compiler allocates additional stack slots. The exact output depends on the compiler, optimization settings, architecture, and ABI. Windows x64, for example, uses different argument registers.
 
 !!! note "References are not inherently faster than pointers"
 
