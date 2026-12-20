@@ -281,6 +281,8 @@ The parameter type of `generic`, however, depends on the template argument `T`. 
 
 ### Why `const T&&` does not qualify
 
+Compare a forwarding-reference parameter with a `const`-qualified rvalue reference parameter on the same input:
+
 ```cpp
 template <typename T>
 void f(T&& arg);
