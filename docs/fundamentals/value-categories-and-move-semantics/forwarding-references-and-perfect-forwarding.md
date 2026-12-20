@@ -500,7 +500,9 @@ int main() {
 }
 ```
 
-Because each argument is forwarded independently, `Pair`'s constructor copies `label` into `first` and moves the temporary `std::unique_ptr<int>` into `second` — leaving `label` intact for the assertion. `make_owned` is only here to demonstrate pack expansion; in real code, call `std::make_unique` directly unless the wrapper adds behavior such as logging or custom allocation.
+Because each argument is forwarded independently, `Pair`'s constructor copies `label` into `first` and moves the temporary `std::unique_ptr<int>` into `second` — leaving `label` intact for the assertion.
+
+`make_owned` is only here to demonstrate pack expansion; in real code, call `std::make_unique` directly unless the wrapper adds behavior such as logging or custom allocation.
 
 ### Forwarding a callable and its arguments
 
