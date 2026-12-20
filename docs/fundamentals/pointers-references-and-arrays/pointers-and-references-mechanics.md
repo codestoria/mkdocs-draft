@@ -82,7 +82,7 @@ In `int* ptr = &a;`, the expression `&a` supplies the initial **pointer value**.
 
 A pointer variable has its own type, lifetime, and storage. Its value can point to an object (including an array element) or a function, represent a position just past the end of an array, be null, or be invalid.
 
-You can take the address of a pointer variable just as you can take the address of any other object. What type do you need to store the address of an `int*`?
+Like other ordinary variables, a pointer variable has an address of its own. What type do you need to store the address of an `int*`?
 
 ```cpp
 #include <iostream>
@@ -174,9 +174,9 @@ A pointer with static storage duration and no explicit initializer is zero-initi
 
 The local definition `int& r;` is ill-formed because it provides no target for `r`. Writing `r = x;` on the next line would already require an object to assign to.
 
-#### When can a reference declaration omit the initializer?
+#### When is the binding established?
 
-In the following declarations, the reference type is known, but the declaration itself does not specify the target.
+A declaration can specify a reference type without identifying its target. The following examples show when the binding is established in each case.
 
 ```cpp
 void update(int& value);  // Function parameter
@@ -525,7 +525,7 @@ local_alias:
 
 In `read_pointer`, the caller passes the pointer value. In `read_reference`, the caller passes the address of the integer bound to `r`. Under this calling convention, the address arrives in `rdi` in both cases. The instruction `mov eax, DWORD PTR [rdi]` loads the four-byte integer at that address into the return register `eax`.
 
-Despite generating identical instructions, the two functions impose different requirements on callers. Passing `nullptr` to `read_pointer` is well-formed, but dereferencing it inside the function causes undefined behavior. The parameter of `read_reference`, on the other hand, must bind to an `int` object.
+The two functions compile to identical instructions, but their parameter types impose different requirements on callers. Passing `nullptr` to `read_pointer` is well-formed, but dereferencing it inside the function causes undefined behavior. The parameter of `read_reference`, on the other hand, must bind to an `int` object.
 
 In `local_alias`, the compiler knows that `ref` names `value` and that `value` is `42`. At `-O2`, it can fold `ref + 1` into the constant `43` and return it directly with `mov eax, 43`. Neither local needs a stack slot in this version.
 
@@ -644,7 +644,7 @@ When reading an assignment, **identify the object on the left**. In the opening 
 - [Indeterminate values (`[basic.indet]`)](https://timsong-cpp.github.io/cppwp/n4861/basic.indet) — Check why reading an uninitialized automatic pointer causes undefined behavior.
 - [Storage duration (`[basic.stc]`)](https://timsong-cpp.github.io/cppwp/n4861/basic.stc) — Review when pointer values become invalid and how that affects their use.
 - [Pointer conversions (`[conv.ptr]`)](https://timsong-cpp.github.io/cppwp/n4861/conv.ptr) — Check the conversions from object pointers to pointers to `void`.
-- [Associative containers (`[associative.reqmts]`)](https://timsong-cpp.github.io/cppwp/n4861/associative.reqmts) — Check which operations invalidate references to map elements.
+- [Object lifetime (`[basic.life]`)](https://timsong-cpp.github.io/cppwp/n4861/basic.life) — Review when an object's lifetime begins and ends and how that affects pointers and references.
 - [Pointer declaration](https://en.cppreference.com/cpp/language/pointer) — Compare pointers to objects, functions, and class members.
 - [Reference declaration](https://en.cppreference.com/cpp/language/reference) — Check which reference types you can form and when a reference can dangle.
 - [Itanium C++ ABI, Reference Parameters](https://itanium-cxx-abi.github.io/cxx-abi/abi.html#reference-parameters) — See how a reference argument is passed across a function call.
