@@ -375,7 +375,7 @@ int main() {
 
     The declaration determines whether a parameter is a forwarding reference. The call determines whether the compiler needs to deduce its template argument.
 
-    Explicitly specifying a template argument skips deduction for that argument. Substitution, reference collapsing, and reference binding still apply.
+    Explicitly specifying a template argument skips deduction for that argument, but substitution, reference collapsing, and reference binding still apply as usual.
 
 ### Class template parameters vs. function template parameters
 
