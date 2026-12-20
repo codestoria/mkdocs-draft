@@ -302,7 +302,8 @@ For `const int cx = 20;`, both calls below start with the same const lvalue.
 
     The declaration `T&&` can be a forwarding reference even when the argument refers to a const object.
 
-    In `f(cx)`, the `const` qualification comes from the argument and is preserved during deduction. In `g(cx)`, the parameter pattern itself contains `const`, which prevents the special deduction rule from applying.
+    In `f(cx)`, the `const` qualification comes from the argument and is preserved during deduction.
+    In `g(cx)`, the parameter pattern itself contains `const`, which prevents the special deduction rule from applying.
 
     The same restriction applies to `volatile T&&` and `const volatile T&&`.
 
@@ -403,8 +404,7 @@ int main() {
 | `box.accept(value)` | `U = int&` (deduced) | `int&` | Yes |
 | `box.accept(20)` | `U = int` (deduced) | `int&&` | Yes |
 
-In `Box<int&>::set`, no template deduction happens at the call site because `T` is already fixed as `int&`.
-Reference collapsing turns `T&&` (`int& &&`) into `int&` when the specialization is instantiated, so `set` ends up accepting lvalues — even though it is not a forwarding reference.
+In `Box<int&>::set`, no template deduction happens at the call site because `T` is already fixed as `int&`. Reference collapsing turns `T&&` (`int& &&`) into `int&` when the specialization is instantiated. As a result, `set` accepts lvalues even though its parameter is not a forwarding reference.
 
 ### What about `auto&&`?
 
