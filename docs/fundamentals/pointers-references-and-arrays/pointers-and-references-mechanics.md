@@ -525,9 +525,7 @@ In `local_alias`, the compiler already knows that `ref` names `value` and that `
 
 Try `-O0` to see whether your compiler keeps additional stack slots. Exact output depends on the compiler, options, architecture, and ABI. Windows x64, for example, uses different argument registers.
 
-!!! note "What the assembly tells you"
-
-    The same load instruction works for both functions because each reads an integer at a supplied address. Their callers still have different obligations. A caller can pass `nullptr` to a pointer parameter, though doing so here would cause undefined behavior when `read_pointer` dereferences it. The reference parameter requires a binding to an integer.
+The two functions compile to the same load instruction, but their parameter types impose different requirements on callers. A caller can pass `nullptr` to `read_pointer`, though dereferencing it inside the function would cause undefined behavior. In contrast, `read_reference` requires its argument to bind to an `int` object.
 
 !!! note "References are not inherently faster than pointers"
 
