@@ -73,7 +73,7 @@ const string&
 
 A direct call to `consume(std::string{"temporary"})` selects the `std::string&&` overload. Going through `relay` selects `std::string&` instead. The same change occurs with `std::move(text)`.
 
-The deduced type `T` still tells us which arguments were lvalues and which were rvalues. **Perfect forwarding** uses that information to preserve the lvalue/rvalue distinction and cv-qualification of object arguments across a call.
+Inside `relay`, `arg` has a name, so the expression `arg` is always an lvalue and loses the caller's value category. Even so, the deduced type `T` still tells us which arguments were lvalues and which were rvalues. **Perfect forwarding** uses that information to preserve the lvalue/rvalue distinction and cv-qualification of object arguments across a call.
 
 ### Fixing the original wrapper
 
