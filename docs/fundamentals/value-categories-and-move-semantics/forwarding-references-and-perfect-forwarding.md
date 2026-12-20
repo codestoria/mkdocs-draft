@@ -613,9 +613,11 @@ int main() {
 }
 ```
 
-Supply a typed argument or design an appropriate `std::initializer_list<T>` overload. Overload sets and bit-fields can also require explicit type information or a copied value, as described in the companion article.
+To work around braced-init-list deduction failures, pass a typed argument (such as `std::initializer_list<int>{1, 2, 3}`) or add an `std::initializer_list<T>` overload.
 
-Another call-site difference is that the literal `0` can act as a null pointer constant in a direct call, but the forwarded `int` expression loses that property. Use `nullptr` instead. Perfect forwarding does not guarantee that every direct call can be reproduced through a wrapper.
+Overload sets and bit-fields have similar limits and may require explicit type information or a copied value, as covered in the companion article.
+
+Literal `0` also behaves differently across a wrapper: in a direct call it can act as a null pointer constant, whereas forwarding it as an `int` loses that conversion and can fail to match a pointer parameter. Pass `nullptr` instead. Taken together, perfect forwarding does not guarantee that every direct call can be reproduced through a wrapper.
 
 ### Forwarding the same argument multiple times
 
@@ -651,7 +653,6 @@ Output:
 42
 empty
 ```
-
 
 The first call transfers ownership into `consume`. The second moves from an empty `std::unique_ptr`, so it prints `empty`. The guarantee that a moved-from `std::unique_ptr` is empty makes this output predictable. For most standard-library types, the moved-from state is valid but unspecified. Check the preconditions of any operation you perform afterward.
 
