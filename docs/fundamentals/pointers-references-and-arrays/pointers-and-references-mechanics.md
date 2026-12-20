@@ -521,11 +521,11 @@ local_alias:
 
 In `read_pointer`, the caller supplies the address stored in `p`. In `read_reference`, the caller supplies the address of the integer bound to `r`. Both addresses arrive in `rdi` under this calling convention. Both functions need the same operation, so `mov eax, DWORD PTR [rdi]` loads the four-byte integer at that address into the return register `eax`.
 
+The two functions compile to the same load instruction, but their parameter types impose different requirements on callers. A caller can pass `nullptr` to `read_pointer`, though dereferencing it inside the function would cause undefined behavior. In contrast, `read_reference` requires its argument to bind to an `int` object.
+
 In `local_alias`, the compiler already knows that `ref` names `value` and that `value` is `42`. At `-O2` it can fold `ref + 1` into `43`. The instruction `mov eax, 43` places the constant in the return register. Neither local needs a stack slot in this version.
 
 Try `-O0` to see whether your compiler keeps additional stack slots. Exact output depends on the compiler, options, architecture, and ABI. Windows x64, for example, uses different argument registers.
-
-The two functions compile to the same load instruction, but their parameter types impose different requirements on callers. A caller can pass `nullptr` to `read_pointer`, though dereferencing it inside the function would cause undefined behavior. In contrast, `read_reference` requires its argument to bind to an `int` object.
 
 !!! note "References are not inherently faster than pointers"
 
