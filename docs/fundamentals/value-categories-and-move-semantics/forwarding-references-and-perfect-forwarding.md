@@ -817,4 +817,6 @@ In the opening example, `T` records how the caller passed the string. The name `
 - [Deducing template arguments from a function call (`[temp.deduct.call]`)](https://timsong-cpp.github.io/cppwp/n4861/temp.deduct.call) — Review the special deduction rule for lvalue arguments.
 - [References (`[dcl.ref]`)](https://timsong-cpp.github.io/cppwp/n4861/dcl.ref) — Check how reference collapsing determines the cast target.
 - [Forwarding references](https://en.cppreference.com/cpp/language/reference#Forwarding_references) — Check the language rules and qualifying declarations.
+- [Parameter packs (variadic templates)](https://en.cppreference.com/cpp/language/parameter_pack) — Review pack deduction, expansion rules, and forwarding with `Args&&...`.
 - [`std::forward`](https://en.cppreference.com/cpp/utility/forward) — Review both overloads and forwarding of transformed arguments.
+- [`std::invoke`](https://en.cppreference.com/cpp/utility/functional/invoke) — Check how callables, member pointers, and ref-qualified `operator()` overloads are invoked.
