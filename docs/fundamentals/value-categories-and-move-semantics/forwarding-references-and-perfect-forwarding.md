@@ -236,8 +236,7 @@ For `int x = 10;` and `const int cx = 20;`, consider a separate function templat
 - Use `std::move(arg)` when you intend to allow the receiving operation to move from the object.
 - Use `std::forward<T>(arg)` to preserve the caller's lvalue/rvalue distinction.
 
-Neither `std::move` nor `std::forward` strips `const`.
-Whether any resources actually move depends on the receiving operation.
+Neither `std::move` nor `std::forward` strips `const`, and neither cast forces a move — both only adjust value category (and reference qualification). Whether any resources actually move therefore depends on which overload the receiving operation selects and how it is implemented.
 
 !!! tip "Forward with the original deduced type"
 
