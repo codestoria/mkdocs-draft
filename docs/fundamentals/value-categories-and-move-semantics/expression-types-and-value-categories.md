@@ -16,8 +16,8 @@ tags:
 
 Two properties of a C++ expression matter when you bind a reference or select an overload:
 
-- **Type**: Tells you what kind of entity or value you are working with.
-- **Value category**: Describes how the expression identifies an entity or produces a result.
+- **Type** tells you what kind of entity or value you are working with.
+- **Value category** describes how the expression identifies an entity or produces a result.
 
 The three calls below pass the same string to `inspect`. Which overload does each call select?
 
@@ -141,9 +141,9 @@ The three primary categories differ in how they combine identity and rvalue clas
 
 | Category | Identifies an entity? | Is an rvalue? | Example |
 | --- | --- | --- | --- |
-| `lvalue`  | Yes | No  | `value` names an existing integer.                        |
-| `xvalue`  | Yes | Yes | `std::move(value)` treats that integer as expiring.       |
-| `prvalue` | No  | Yes | Numeric literals, arithmetic results, calls returning `T` |
+| `lvalue` | Yes | No | `value` names an existing integer. |
+| `xvalue` | Yes | Yes | `std::move(value)` treats that integer as expiring. |
+| `prvalue` | No | Yes | `42` supplies a value for initialization or computation. |
 
 !!! warning "An rvalue does not guarantee a move"
 
@@ -404,7 +404,7 @@ The distinction is especially important for named parameters. An rvalue-referenc
 
 [declared-type-vs-value-category]: ../../assets/figures/fundamentals/value-categories-and-move-semantics/expression-types-and-value-categories/declared-type-vs-value-category.jpg
 
-!!! note "A named rvalue-reference parameter is also an lvalue expression"
+!!! note "The name of an rvalue-reference parameter is an lvalue"
 
     ```cpp
     #include <iostream>
@@ -450,7 +450,7 @@ Most familiar scalar literals are prvalues:
 | `'A'`     | `prvalue`      |
 | `nullptr` | `prvalue`      |
 
-String literals are different. A string literal is an lvalue expression whose type is an array of `const char` elements (for an ordinary narrow string literal).
+String literals are different. An ordinary narrow string literal is an lvalue of array type `const char[N]`, where `N` includes the terminating null character.
 
 ```cpp
 #include <iostream>
@@ -483,7 +483,7 @@ The value category of a built-in subscript expression depends on whether the ope
 - **Array operand:** The result is an lvalue if the array operand is an lvalue, and an xvalue otherwise. An array prvalue undergoes temporary materialization before subscripting.
 - **Pointer operand:** The result is always an lvalue, regardless of the original value category of the pointer expression.
 
-You can verify all five cases at compile time. Read each assertion as a prediction about the expression inside `decltype`.
+You can verify the following five examples at compile time. Read each assertion as a prediction about the expression inside `decltype`.
 
 ```cpp
 #include <type_traits>
