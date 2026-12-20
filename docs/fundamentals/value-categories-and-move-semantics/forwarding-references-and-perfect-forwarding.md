@@ -541,8 +541,7 @@ int main() {
 
 [forwarding-callable-overloads]: ../../assets/figures/fundamentals/value-categories-and-move-semantics/forwarding-references-and-perfect-forwarding/forwarding-callable-overloads.jpg
 
-Inside `call`, the named parameter `f` is an lvalue expression. Passing it directly to `std::invoke` would select the `&` overload in both calls, even when the caller supplies a temporary `Offset{}`.
-Using `std::forward<F>(f)` allows the second call to select the `&&` overload.
+Inside `call`, the named parameter `f` is an lvalue expression. Passing it directly to `std::invoke` would select the `&` overload in both calls, even when the caller supplies a temporary `Offset{}`. Using `std::forward<F>(f)` allows the second call to select the `&&` overload.
 
 Using `decltype(auto)` preserves the return type of the `std::invoke` expression, including any reference type.
 If the result is a reference, the caller must ensure that the referred-to object remains alive for as long as the reference is used.
@@ -694,7 +693,8 @@ int main() {
 }
 ```
 
-Some compilers warn about the dangling reference in this example. The temporary string is destroyed at the semicolon ending the initialization of `dangling`. Returning a reference through a function does not extend that temporary's lifetime. The shown program does not access the dangling reference. Evaluating the commented member call would access a string whose lifetime has ended, causing undefined behavior.
+Some compilers warn about the dangling reference in this example. The temporary string is destroyed at the semicolon ending the initialization of `dangling`. Returning a reference through a function does not extend that temporary's lifetime.
+The shown program does not access the dangling reference. Evaluating the commented member call would access a string whose lifetime has ended, causing undefined behavior.
 
 [![After the semicolon, safe still refers to text. The temporary string has been destroyed, leaving dangling without a live target.][forwarded-reference-lifetime]][forwarded-reference-lifetime]
 
