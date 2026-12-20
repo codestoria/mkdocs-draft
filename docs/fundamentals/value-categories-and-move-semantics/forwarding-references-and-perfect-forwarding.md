@@ -621,7 +621,7 @@ Literal `0` also behaves differently across a wrapper: in a direct call it can a
 
 ### Forwarding the same argument multiple times
 
-Forwarding an rvalue can allow the receiving function to move from it. A second forwarding operation can therefore pass along an object whose resources have already been consumed.
+Forwarding an rvalue lets the receiving function move from it, so forwarding the same argument a second time can pass along an object whose resources have already been consumed.
 
 ```cpp
 #include <iostream>
