@@ -534,7 +534,9 @@ int main() {
 
 [forwarding-callable-overloads]: ../../assets/figures/fundamentals/value-categories-and-move-semantics/forwarding-references-and-perfect-forwarding/forwarding-callable-overloads.jpg
 
-Passing `f` directly makes it an lvalue inside `call`, so both calls select the `&` overload. Using `decltype(auto)` avoids copying or stripping reference qualifiers from `std::invoke`'s return value — which also shifts lifetime responsibility onto the caller whenever a reference is returned.
+Passing `f` directly turns it into an lvalue inside `call`, so `std::invoke` always picks the `&` overload — even when the caller passed a temporary `Offset{}` that should trigger `&&`.
+
+Using `decltype(auto)` returns `std::invoke`'s exact type (preserving references without copying and keeping reference qualifiers intact); if that return type is a reference, the caller becomes responsible for ensuring the referred-to object outlives it.
 
 ## Limitations of perfect forwarding
 
