@@ -520,8 +520,7 @@ Because each argument is forwarded independently, `Pair`'s constructor copies `l
 ### Forwarding a callable and its arguments
 
 When a callable defines ref-qualified `operator()` overloads, the value category of the callable itself affects overload selection.
-
-Forward both the callable and its arguments to `std::invoke` to preserve the caller's lvalue/rvalue distinction for each of them.
+Passing the named parameter `f` directly would treat it as an lvalue and lose that distinction, so you must forward both the callable and its arguments to `std::invoke` to preserve each one's lvalue/rvalue status.
 
 ```cpp
 #include <cassert>
