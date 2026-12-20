@@ -223,7 +223,7 @@ These calls illustrate overload selection. In a wrapper, use the type deduced fr
 
 ### `std::move` vs. `std::forward`
 
-For `int x = 10;` and `const int cx = 20;`, consider a separate function template with a parameter `T&& arg`. The table describes expressions inside that function, independent of any particular overload set.
+For `int x = 10;` and `const int cx = 20;`, consider a separate function template with a parameter `T&& arg`. The following table describes expressions inside that function, independent of any particular overload set.
 
 | Argument | Deduced `T` | `arg` | `std::move(arg)` | `std::forward<T>(arg)` |
 | --- | --- | --- | --- | --- |
