@@ -469,7 +469,9 @@ Here, `auto` follows the special initializer-list deduction rule. This use of `a
 
 ### Forwarding from a generic lambda
 
-A generic lambda gives the parameter a name but leaves its type parameter implicit. Use `decltype(arg)` to recover the declared parameter type. Try this replacement for the body of `main` in the opening program.
+A generic lambda gives the parameter a name (`arg`) but leaves its type parameter implicit, so you have no `T` to pass to `std::forward`. In this case, use `decltype(arg)` to recover the declared parameter type and forward it accurately.
+
+Try this replacement for the body of `main` in the opening program.
 
 ```cpp
 auto send = [](auto&& arg) {
