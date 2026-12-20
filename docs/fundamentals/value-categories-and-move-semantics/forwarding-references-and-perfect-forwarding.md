@@ -638,7 +638,7 @@ These examples show that perfect forwarding cannot reproduce every direct functi
 
 ### Forwarding the same argument multiple times
 
-Forwarding an rvalue lets the receiving function move from it, so forwarding the same argument a second time can pass along an object whose resources have already been consumed.
+Forwarding an rvalue may let a receiving function move from it, so forwarding the same argument a second time can hand off an object whose resources have already been consumed — if the first call actually moved them.
 
 ```cpp
 #include <iostream>
