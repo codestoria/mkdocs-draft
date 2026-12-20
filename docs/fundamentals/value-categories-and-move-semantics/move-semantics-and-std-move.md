@@ -120,7 +120,7 @@ In line A, the deduced type of `alias` is `std::unique_ptr<int>&&`. As in the [p
 
 ### Initializing a new object or assigning to an existing one
 
-Start by asking whether the destination already exists. Initializing a new object and assigning to an existing object are different operations, even if both expressions contain `=`.
+Start by asking whether the destination already exists. Initializing a new object and assigning to an existing object are different operations, even when both statements use `=`.
 
 | Operation | Typical signature | Destination |
 | --- | --- | --- |
