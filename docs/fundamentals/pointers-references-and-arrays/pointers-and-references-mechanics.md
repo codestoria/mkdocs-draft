@@ -1,6 +1,6 @@
 ---
 title: "Pointers and References: Core Mechanics"
-description: "Understand object identity, binding, indirection, ABI representation, and practical pointer-versus-reference choices in modern C++."
+description: "Understand how pointers and references work in modern C++, including object identity, binding, indirection, lifetime, and ABI representation."
 tags:
   - pointers
   - references
@@ -56,7 +56,7 @@ The second line of output hides an important difference. **`*ptr` names `b`, and
 - Distinguish a pointer's own identity from the identity of its target.
 - Predict the effects of initialization, assignment, and multiple levels of indirection.
 - Recognize uninitialized and null pointers, and spot dangling pointers and references.
-- Choose parameter and return types based on whether a target is required, who owns it, and how long it stays alive.
+- Explain how nullability, ownership, and object lifetime affect the use of pointers and references.
 - Separate C++ language guarantees from ABI conventions and compiler optimizations.
 
 ## The object model
@@ -82,7 +82,7 @@ In `int* ptr = &a;`, the expression `&a` supplies the initial **pointer value**.
 
 A pointer variable has its own type, lifetime, and storage. Its value can point to an object (including an array element) or a function, represent a position just past the end of an array, be null, or be invalid.
 
-A pointer variable is itself an object, so you can take its address. What type do you need to store the address of an `int*`?
+You can take the address of a pointer variable just as you can take the address of any other object. What type do you need to store the address of an `int*`?
 
 ```cpp
 #include <iostream>
@@ -292,7 +292,7 @@ Output:
 100
 ```
 
-There are four distinct objects here. The pointer `ppp` stores the address of `pp`, which stores the address of `p`. The last pointer, `p`, stores the address of `value`. The addresses in the diagram are illustrative.
+There are four distinct objects here. The pointer `ppp` stores the address of `pp`, which stores the address of `p`. Finally, `p` stores the address of `value`. The addresses in the diagram are illustrative.
 
 [![Multiple levels of pointer indirection][multiple-pointer-indirection]][multiple-pointer-indirection]
 
@@ -458,7 +458,7 @@ int& bad_reference() {
 }
 ```
 
-Each `local` is destroyed as its function returns. Reading the integer through either result has undefined behavior. Since each function creates a new integer, return it by value.
+Each `local` is destroyed as its function returns. Reading the integer through either result has undefined behavior. Since each function creates a new integer, return that integer by value.
 
 !!! danger "A null check cannot establish that an object is alive"
 
@@ -539,7 +539,7 @@ Try `-O0` to see whether your compiler keeps additional stack slots. Exact outpu
 - **Using `ref = other` to redirect a reference:** Use a pointer or a `std::reference_wrapper` when you need to change targets.
 - **Treating a null check as a lifetime check:** Track the owner and the operations that invalidate pointers and references.
 - **Returning a reference to an automatic local object:** Return the value directly.
-- **Using `sizeof(ref)` to estimate storage for a binding:** Use `sizeof` on the enclosing class to measure its total size, including padding.
+- **Using `sizeof(ref)` to estimate storage for a binding:** Remember that `sizeof(ref)` measures the referenced type. It tells you nothing about the storage used to implement the binding.
 - **Assuming two reference parameters name different objects:** Check whether the caller may pass the same object twice.
 
 ## Self-check
