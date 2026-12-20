@@ -216,7 +216,7 @@ After a successful move, the source object remains alive. **Its type determines 
 
     A valid but unspecified state is not an invalid or dangling object. The object's invariants still hold, but its exact value need not be specified.
 
-    A moved-from string may be empty or nonempty. You can query its size, clear it, or assign another string to it. You cannot assume that it still contains the original text, or call `front()` without establishing that it is nonempty.
+    A moved-from string may be empty or nonempty. You can query its size, clear it, or assign another string to it. You cannot assume that it still contains the original text. Before calling `front()`, verify that the string is nonempty.
 
     Some types provide stronger guarantees. A `std::unique_ptr` moved into a distinct owner is guaranteed to become null. Do not generalize that guarantee to every movable type.
 
