@@ -534,7 +534,7 @@ int main() {
 }
 ```
 
-Separate the overload resolution for the member from the overload resolution for the enclosing object.
+Consider overload resolution at two levels: first for the member, then for the enclosing object.
 
 **Step 1. Check the member initialization.**
 
@@ -856,7 +856,7 @@ The standard specifies the exception guarantees and leaves the exact sequence of
 
 The standard library provides `std::move_if_noexcept` to help choose between copying and moving when exception safety matters.
 
-For an object argument, `std::move_if_noexcept` (from `<utility>`) chooses its reference return type based on two properties of the deduced type `T`:
+`std::move_if_noexcept` (from `<utility>`) takes an lvalue argument through a parameter of type `T&`. Its reference return type depends on two properties of the deduced type `T`:
 
 - Whether construction from `T&&` is known to be non-throwing.
 - Whether copy construction is available.
@@ -906,7 +906,7 @@ Because `Buffer` is move-only and provides a non-throwing move constructor, `std
 ## Common pitfalls
 
 - **Treating `std::move` as a transfer:** The cast alone leaves the object unchanged. Check which operation actually receives the result.
-- **Forgetting that named rvalue references are lvalues:** A named `T&&` parameter does not automatically select another move operation.
+- **Forgetting that the name of an rvalue-reference parameter is an lvalue:** Passing a named `T&&` parameter directly to another function supplies an lvalue expression.
 - **Moving too early:** Finish any work that depends on the original value before passing it to a consuming operation.
 - **Assuming moved-from objects are empty:** Rely on the type's documented postconditions, not on observations from one implementation.
 - **Forcing a move in a return statement:** Return eligible local objects by name to preserve NRVO and implicit move.
@@ -973,7 +973,7 @@ Item&& ref = std::move(source);
 
     - `a` uses the copy constructor because the expression `ref` is an lvalue.
     - `b` uses the move constructor because `std::move(ref)` is a non-const xvalue.
-    - `c` uses the copy constructor because `std::move(fixed)` is an xvalue of type `const Item` and cannot bind to `Item&&`. The selected specialization of `std::move` returns `const Item&&`, so the call expression is an xvalue of type `const Item`.
+    - `c` uses the copy constructor. `std::move(fixed)` returns `const Item&&`, so the call is an xvalue of type `const Item`. It cannot bind to `Item&&`, but it can bind to `const Item&`.
 
     The initialization of `ref` itself invokes neither constructor.
 
