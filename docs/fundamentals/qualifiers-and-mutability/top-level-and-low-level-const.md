@@ -462,4 +462,3 @@ Keep three rules in mind during code review:
 - [Implicit conversions](https://en.cppreference.com/cpp/language/implicit_conversion) — Use the qualification conversion rules to see why `int**` cannot convert to `const int**`.
 - [`[conv.qual]`](https://timsong-cpp.github.io/cppwp/n4861/conv.qual) — Check the formal rule for adding qualification at multiple pointer levels.
 - [`[dcl.ref]`](https://timsong-cpp.github.io/cppwp/n4861/dcl.ref) — Review the restrictions on reference types.
-- [Const in Function Parameters and Return Types](const-in-functions-and-returns.md) — Compare `int* const` and `const int*` in function declarations.
