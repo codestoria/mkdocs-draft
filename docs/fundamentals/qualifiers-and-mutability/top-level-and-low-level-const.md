@@ -25,7 +25,7 @@ const int* ptr = &value;
 
 Ask what you could write to after the copy. Assigning to `copy` would change only the new integer. The original `value` would still be `42`.
 
-A copy of `ptr` would still point to `value`. If C++ allowed `int* other = ptr;`, you could write to that same integer through `*other`, even though you can only read it through `ptr`. The compiler rejects the initialization because it would turn a read-only access path into a writable one.
+Copying `ptr` gives you a second pointer to the same integer. If C++ allowed `int* other = ptr;`, the compiler would accept an assignment such as `*other = 99;`. Executing that assignment would cause undefined behavior because `value` was defined as `const`. C++ rejects the implicit conversion from `const int*` to `int*` because it would turn a read-only access path into a writable one.
 
 ??? info "Mental model: access paths vs. runtime locks"
 
@@ -280,7 +280,7 @@ East const makes the position of each qualifier visually consistent. West const 
 
 ### Read outward from the identifier
 
-For ordinary pointer declarations, start at the identifier and work outward (which reads from right to left for plain declarators). Read each `*` as “pointer to” and each `const` according to the type level it qualifies.
+Start at the identifier and work outward. For a simple pointer declaration, this means reading from right to left. Read each `*` as “pointer to” and identify which part of the type each `const` qualifies.
 
 ```cpp
 // Declaration excerpt.
@@ -299,7 +299,7 @@ For declarations involving arrays, functions, and parentheses, the spiral rule c
 
 !!! info "Declarator grouping examples"
 
-    - `int* p[3]`: array of 3 pointers to `int` (`[3]` binds before `*`).
+    - `int* p[3]`: array of three pointers to `int` (`[3]` binds before `*`).
     - `int (*p)[3]`: pointer to an array of three `int` elements (parentheses bind `*` first).
     - `int* f()`: function taking no parameters and returning `int*` (`()` binds before `*`).
     - `int (*f)()`: pointer to a function taking no parameters and returning `int`.
