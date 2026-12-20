@@ -535,14 +535,12 @@ Try `-O0` to see whether your compiler keeps additional stack slots. Exact outpu
 
 ## Common pitfalls
 
-| Mistake | What to do instead |
-| --- | --- |
-| Testing an uninitialized local pointer with `if (p)` | Initialize it before the first read. |
-| Using `ref = other` to redirect a reference | Use a pointer or a `std::reference_wrapper` when you need to change targets. |
-| Treating a null check as a lifetime check | Track the owner and the operations that invalidate pointers and references. |
-| Returning a reference to an automatic local object | Return the value directly. |
-| Using `sizeof(ref)` to estimate storage for a binding | Use `sizeof` on the enclosing class to measure its total size, including padding. |
-| Assuming two reference parameters name different objects | Check whether the caller may pass the same object twice. |
+- **Testing an uninitialized local pointer with `if (p)`:** Initialize it before the first read.
+- **Using `ref = other` to redirect a reference:** Use a pointer or a `std::reference_wrapper` when you need to change targets.
+- **Treating a null check as a lifetime check:** Track the owner and the operations that invalidate pointers and references.
+- **Returning a reference to an automatic local object:** Return the value directly.
+- **Using `sizeof(ref)` to estimate storage for a binding:** Use `sizeof` on the enclosing class to measure its total size, including padding.
+- **Assuming two reference parameters name different objects:** Check whether the caller may pass the same object twice.
 
 ## Self-check
 
