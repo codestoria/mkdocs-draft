@@ -237,35 +237,6 @@ Initially, `ptr` points to `first` and `ref` names `first`. Follow the two integ
 
 For a class type, assignment through a reference calls the selected assignment operator on the referenced object. The binding stays the same.
 
-### Copying pointers and initializing references
-
-```cpp
-#include <iostream>
-
-int main() {
-    int a = 1;
-    int b = 2;
-    int* p = &a;
-    int* q = p;
-    int& r = a;
-    int& s = r;
-
-    q = &b;
-    s = 7;
-    std::cout << *p << ' ' << *q << ' ' << r << '\n';
-}
-```
-
-Output:
-
-```text
-7 2 7
-```
-
-The declaration `int* q = p;` copies the address of `a` into a second pointer object. Redirecting `q` to `b` leaves `p` pointing to `a`.
-
-In `int& s = r;`, the initializer `r` already designates `a`. The new reference `s` binds directly to `a` without adding a level of indirection. After `s = 7;`, both `*p` and `r` read `7` from `a`, while `*q` reads `2` from `b`.
-
 ### Storing aliases in a container
 
 An ordinary reference cannot change targets, and an array cannot contain references. How can you store several aliases and redirect one of them later?
