@@ -70,7 +70,7 @@ The integer itself stays at the same address throughout. What changes is which `
 The following simplified implementation shows the cast that matters for C++17 and C++20.
 
 ```cpp
-// Implementation excerpt (not a standalone program).
+// Implementation excerpt.
 #include <type_traits>
 
 template <typename T>
