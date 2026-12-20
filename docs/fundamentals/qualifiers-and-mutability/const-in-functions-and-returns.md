@@ -26,7 +26,7 @@ void inspect(const int*);
 
 There are three functions. The two declarations of `process` describe the same function. The two declarations of `inspect` introduce separate overloads.
 
-The difference is where `const` applies. In `process`, it qualifies the local parameter object. In `inspect(const int*)`, it qualifies the integer the caller points to. That distinction also helps explain why a function might return `const T&` but usually returns plain `T` when it creates a new value.
+The difference is where `const` applies. In `process(const int)`, it qualifies the by-value parameter itself. In `inspect(const int*)`, it qualifies the pointed-to integer. This distinction also helps explain why a function might return `const T&` when it borrows an object but usually returns plain `T` when it creates a new value.
 
 ## What you'll learn
 
@@ -105,7 +105,7 @@ The other two `static_assert` checks above show where the rule stops. Dropping t
 
 ### Pointer and reference overloads
 
-A pointer parameter is a separate object, but the function can still use it to modify the caller's integer if the pointed-to type allows it. The four overloads below print their signatures. Predict which two calls change `x` and what the last call prints.
+A pointer parameter is a separate object, but the function can still use it to modify the caller's integer if the pointed-to type allows it. Each overload below prints its name and parameter type. Predict which two calls change `x` and what the last call prints.
 
 [![Top-level vs. low-level const in C++ function parameters and overload resolution][const-param-overload-resolution]][const-param-overload-resolution]
 
@@ -216,7 +216,7 @@ For a `const T` object `x`, the selected specialization of `std::move` returns `
 
 ### Initialization vs. assignment
 
-The two factories below differ only in the top-level `const` on their return types. Each copy or move operation prints a message so you can see which overload runs. The default constructor is silent.
+The two factory functions below return `Buffer` and `const Buffer`, respectively. Both take no arguments. They need different names because C++ does not allow functions to be overloaded solely by return type. Each copy or move operation prints a message so you can see which overload runs. The default constructor is silent.
 
 ```cpp
 #include <iostream>
@@ -419,7 +419,7 @@ Without the deleted overload, `const auto& saved = Profile{}.name();` would bind
 
 As discussed in [Const References and Temporary Lifetimes](const-references-and-temporary-lifetimes.md), returning a reference does not extend the referent's lifetime.
 
-For a function returning `const T&` or `const T*`, document which object owns the result and which operations invalidate it. For example, destroying the owner or reallocating a container can invalidate a previously returned handle. `const` restricts access through the handle; it does not keep the object alive.
+For a function returning `const T&` or `const T*`, document who owns the referenced object and which operations invalidate the returned reference or pointer. For example, when a `std::vector` reallocates its storage, references and pointers to its elements become invalid. `const` restricts access through a reference or pointer. It does not keep the object alive.
 
 The example reads both `name` and `*ptr` while `profile` is alive. Suppose a caller kept a reference beyond the owner's lifetime. The reference would become dangling when the string was destroyed. That event alone does not cause undefined behavior. Reading the destroyed string or calling `name.size()` afterward would. A caller must likewise stop accessing the string through `ptr` once the owner is gone.
 
