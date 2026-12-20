@@ -286,7 +286,9 @@ The `decltype` operand is unevaluated. These checks do not execute `std::move` o
 
 !!! warning "A `decltype` result is not necessarily the expression type"
 
-    In `decltype((right))`, the `&` records that `right` is an lvalue. The expression itself has type `int`. To recover the expression type in these examples, use `std::remove_reference_t<decltype((expr))>`. Using `std::decay_t` would also transform arrays and functions into pointers and remove top-level cv-qualification.
+    In `decltype((right))`, the `&` records that `right` is an lvalue. The expression itself has type `int`. To recover the expression type in these examples, use `std::remove_reference_t<decltype((expr))>`.
+
+    Using `std::decay_t` would also transform arrays and functions into pointers and remove top-level cv-qualification.
 
 ## Prvalues and temporary materialization
 
