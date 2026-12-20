@@ -73,7 +73,7 @@ const string&
 
 A direct call to `consume(std::string{"temporary"})` selects the `std::string&&` overload. Going through `relay` selects `std::string&` instead. The same change occurs with `std::move(text)`.
 
-The deduced type `T` still tells us which arguments were lvalues and which were rvalues. **Perfect forwarding** uses that information to preserve the lvalue / rvalue distinction and cv-qualification of object arguments across a call.
+The deduced type `T` still tells us which arguments were lvalues and which were rvalues. **Perfect forwarding** uses that information to preserve the lvalue/rvalue distinction and cv-qualification of object arguments across a call.
 
 ### Fixing the original wrapper
 
@@ -107,7 +107,7 @@ In the last call, `std::forward<T>(arg)` produces an xvalue of type `const std::
 Let `S` stand for `std::string`. In the two calls below, the compiler deduces `T = S&` for an lvalue and `T = S` for an rvalue. Reference collapsing turns `S& &&` into `S&`.
 
 - Use `decltype(arg)` to inspect the parameter's declared type.
-- Use `decltype((arg))` to see what the expression's value category tells us.
+- Use `decltype((arg))` to inspect the expression's type and value category.
 
 For an lvalue of type `S`, the latter gives `S&`.
 
@@ -116,7 +116,9 @@ For an lvalue of type `S`, the latter gives `S&`.
 | `relay(text)` | `S&` | `S&` | `S&` |
 | `relay(std::move(text))` | `S` | `S&&` | `S&` |
 
-Although the declared parameter types differ, in both calls, `arg` refers to the same object, `text`, and the expression `arg` is an lvalue of type `S`. That is why `consume(arg)` selects `consume(S&)` both times.
+Although the declared parameter types differ, `arg` refers to the same object (`text`) in both calls. In each case, the expression `arg` is an lvalue of type `S`.
+
+That is why `consume(arg)` selects `consume(S&)` both times.
 
 ### Why `std::move` is not enough
 
@@ -142,8 +144,9 @@ For the named parameter in `relay`, `std::forward<T>(arg)` has the effect of `st
 
 [perfect-forwarding-mechanism]: ../../assets/figures/fundamentals/value-categories-and-move-semantics/forwarding-references-and-perfect-forwarding/perfect-forwarding-mechanism.jpg
 
-Generalizing from `S` (`std::string`) to any cv-unqualified object type `U`, the table below summarizes the four common `T` deductions after reference collapsing.
-Each cast targets a reference type; **Expression type** gives the type of the referred-to object (the `T` part of `decltype((expr))`), and **Value category** gives the resulting expression's category.
+Let `U` be any cv-unqualified object type. The following table shows how the deduced type `T` determines the cast target after reference collapsing.
+
+Each cast targets a reference type. The **Expression type** column shows the type of the referred-to object, and the **Value category** column shows whether the resulting expression is an lvalue or an xvalue.
 
 | Deduced `T` | Cast | Expression type | Value category |
 | --- | --- | --- | --- |
@@ -180,8 +183,9 @@ Each cast targets a reference type; **Expression type** gives the type of the re
 
 ### How the standard-library overloads work
 
-Now that we know what cast `std::forward<T>(arg)` needs to perform, a natural question about its library design is why it defines two overloads when, inside a wrapper like `relay`, `arg` is always an lvalue.
-The following simplified implementation shows where the argument expression and the explicit template argument each matter.
+If `arg` is always an lvalue inside `relay`, why does `std::forward` have two overloads?
+
+The following simplified implementation illustrates how the argument expression determines overload selection and how the explicit template argument determines the cast.
 
 ```cpp
 // Implementation excerpt.
@@ -204,8 +208,9 @@ In `relay`, the **first overload** handles all five calls because its argument i
 
 The **second overload** accepts an rvalue expression, such as the result of a call that returns an object by value. Its restriction prevents a caller from using an lvalue reference type for `T` in that overload.
 
-In both overloads, `T` sits inside `std::remove_reference_t<T>` — a **non-deduced context** — so the compiler cannot infer `T` from `arg` alone. That is by design: a wrapper like `relay` must pass `T` explicitly (`std::forward<T>(arg)`) so the cast uses the type deduced at the outer call rather than being overwritten by `arg`'s own value category.
-In real code, skip this excerpt and use `std::forward` from `<utility>`.
+In both overloads, `T` appears inside `std::remove_reference_t<T>`, a **non-deduced context**. The compiler therefore cannot deduce `T` from the argument alone.
+
+A wrapper such as `relay` supplies `T` explicitly through `std::forward<T>(arg)`. This preserves the type information obtained when the caller invoked `relay`, even though `arg` itself is an lvalue expression.
 
 For example, compare two ways of supplying an argument to `std::forward`. Both expressions below yield an xvalue. The argument to the first call is an lvalue, while the argument to the second is a prvalue.
 
@@ -229,10 +234,9 @@ For `int x = 10;` and `const int cx = 20;`, consider a separate function templat
 | `42` | `int` | lvalue | xvalue | xvalue |
 | `std::move(x)` | `int` | lvalue | xvalue | xvalue |
 
-Use `arg` to inspect the object.
-
-- Use `std::move(arg)` when you have decided to offer the object for consumption.
-- Use `std::forward<T>(arg)` when the caller's choice should carry through to the next call.
+- Use `arg` to inspect the object.
+- Use `std::move(arg)` when you intend to allow the receiving operation to move from the object.
+- Use `std::forward<T>(arg)` to preserve the caller's lvalue/rvalue distinction.
 
 Both casts preserve `const`. The receiving operation determines whether any resources move.
 
@@ -472,12 +476,13 @@ send(text);                      // string&
 send(std::string{"temporary"});  // string&&
 ```
 
-In the second call, `decltype(arg)` is `std::string&&`, so `std::forward` preserves the rvalue reference.
-Adding parentheses turns it into `decltype((arg))` — which yields `std::string&` because `arg` is an lvalue expression — so `std::forward<std::string&>(arg)` collapses back to an lvalue reference and reintroduces the original bug: binding the temporary to `consume(std::string&)` instead of `consume(std::string&&)`.
+In the second call, `decltype(arg)` is `std::string&&`, so `std::forward<decltype(arg)>(arg)` produces an xvalue.
+
+Using `decltype((arg))` would give `std::string&` because the expression `arg` is an lvalue. Consequently, `std::forward<std::string&>(arg)` would produce an lvalue and select `consume(std::string&)`, reintroducing the original bug.
 
 ### Forwarding constructor arguments in a factory
 
-A factory often needs to pass multiple constructor arguments whose value categories differ. With a forwarding parameter pack `Args&&... args`, each deduced type in `Args` pairs with its matching argument in `args`, and the trailing `...` expands `std::forward<Args>(args)` once per argument so every argument keeps its own lvalue / rvalue status.
+A factory often needs to pass multiple constructor arguments whose value categories differ. With a forwarding parameter pack `Args&&... args`, each deduced type in `Args` pairs with its matching argument in `args`, and the trailing `...` expands `std::forward<Args>(args)` once per argument so every argument keeps its own lvalue/rvalue status.
 
 ```cpp
 #include <cassert>
@@ -506,7 +511,9 @@ Because each argument is forwarded independently, `Pair`'s constructor copies `l
 
 ### Forwarding a callable and its arguments
 
-When a callable defines ref-qualified `operator()` overloads, the wrapper must forward both the callable and its arguments so `std::invoke` preserves every value category — not only for overload selection, but also for any forwarding the callable itself performs on `args`.
+When a callable defines ref-qualified `operator()` overloads, the value category of the callable itself affects overload selection.
+
+Forward both the callable and its arguments to `std::invoke` to preserve the caller's lvalue/rvalue distinction for each of them.
 
 ```cpp
 #include <cassert>
@@ -534,9 +541,11 @@ int main() {
 
 [forwarding-callable-overloads]: ../../assets/figures/fundamentals/value-categories-and-move-semantics/forwarding-references-and-perfect-forwarding/forwarding-callable-overloads.jpg
 
-Passing `f` directly turns it into an lvalue inside `call`, so `std::invoke` always picks the `&` overload — even when the caller passed a temporary `Offset{}` that should trigger `&&`.
+Inside `call`, the named parameter `f` is an lvalue expression. Passing it directly to `std::invoke` would select the `&` overload in both calls, even when the caller supplies a temporary `Offset{}`.
+Using `std::forward<F>(f)` allows the second call to select the `&&` overload.
 
-Using `decltype(auto)` returns `std::invoke`'s exact type (preserving references without copying and keeping reference qualifiers intact); if that return type is a reference, the caller becomes responsible for ensuring the referred-to object outlives it.
+Using `decltype(auto)` preserves the return type of the `std::invoke` expression, including any reference type.
+If the result is a reference, the caller must ensure that the referred-to object remains alive for as long as the reference is used.
 
 ## Limitations of perfect forwarding
 
@@ -595,7 +604,7 @@ Move constructor
 
 **Forwarded call.** In `relay(Widget{})`, binding the prvalue to `arg` first materializes a temporary object. `std::forward<T>(arg)` then produces an xvalue referring to that object. The move constructor initializes the by-value parameter of `consume` from the temporary.
 
-Perfect forwarding preserves the lvalue / rvalue distinction, but it cannot preserve every opportunity for direct initialization from a prvalue.
+Perfect forwarding preserves the lvalue/rvalue distinction, but it cannot preserve every opportunity for direct initialization from a prvalue.
 
 ### Deduction failures and call-site differences
 
@@ -617,7 +626,9 @@ To work around braced-init-list deduction failures, pass a typed argument (such 
 
 Overload sets and bit-fields have similar limits and may require explicit type information or a copied value, as covered in the companion article.
 
-Literal `0` also behaves differently across a wrapper: in a direct call it can act as a null pointer constant, whereas forwarding it as an `int` loses that conversion and can fail to match a pointer parameter. Pass `nullptr` instead. Taken together, perfect forwarding does not guarantee that every direct call can be reproduced through a wrapper.
+Literal `0` also behaves differently across a wrapper: in a direct call it can act as a null pointer constant, whereas forwarding it as an `int` loses that conversion and can fail to match a pointer parameter. Pass `nullptr` instead.
+
+These examples show that perfect forwarding cannot reproduce every direct function call.
 
 ### Forwarding the same argument multiple times
 
@@ -742,7 +753,7 @@ int main() {
     R
     ```
 
-    The first expression is always an lvalue, the second preserves the lvalue / rvalue distinction, and the third unconditionally produces an xvalue. The overloads here only print messages, so no object is consumed.
+    The first expression is always an lvalue, the second preserves the lvalue/rvalue distinction, and the third unconditionally produces an xvalue. The overloads here only print messages, so no object is consumed.
 
 ### Exercise 2: Fix the initializer-list deduction failure
 
