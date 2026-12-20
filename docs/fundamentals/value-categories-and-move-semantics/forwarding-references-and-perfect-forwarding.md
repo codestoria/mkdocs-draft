@@ -309,6 +309,8 @@ For `const int cx = 20;`, both calls below start with the same const lvalue.
 
 ### Why `std::vector<T>&&` does not qualify
 
+Compare a forwarding-reference parameter with an rvalue reference to a deduced template specialization:
+
 ```cpp
 #include <utility>
 #include <vector>
