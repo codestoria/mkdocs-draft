@@ -102,7 +102,7 @@ Return to the two lines in the opening example:
 
 If you replace line B with `auto owner = alias;`, the compiler tries to copy the smart pointer. That fails because `std::unique_ptr` prohibits copying. With a copyable type such as `std::string`, the same omission can silently produce a copy.
 
-In line A, the deduced type of `alias` is `std::unique_ptr<int>&&`. As in the previous tutorial, using the name `alias` by itself produces an lvalue.
+In line A, the deduced type of `alias` is `std::unique_ptr<int>&&`. As in the [previous article](expression-types-and-value-categories.md), using the name `alias` by itself produces an lvalue.
 
 !!! warning "`std::move` does not extend a temporary's lifetime"
 
