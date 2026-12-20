@@ -379,7 +379,9 @@ int main() {
 
 ### Class template parameters vs. function template parameters
 
-In `Box<int>`, the class template argument `T` is already fixed when we call `set`. The member function template `accept` has its own parameter `U`, which can be deduced independently at each call.
+A forwarding reference requires template argument deduction at the call site.
+In `Box<int>`, the class template parameter `T` is already fixed when `Box<int>` is instantiated, so `set(T&&)` is an ordinary rvalue reference — not a forwarding reference.
+By contrast, the member function template `accept` has its own parameter `U`, which is deduced independently at each call.
 
 ```cpp
 template <typename T>
