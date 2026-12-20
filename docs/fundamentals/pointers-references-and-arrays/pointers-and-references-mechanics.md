@@ -529,42 +529,6 @@ Try `-O0` to see whether your compiler keeps additional stack slots. Exact outpu
 
     The same load instruction works for both functions because each reads an integer at a supplied address. Their callers still have different obligations. A caller can pass `nullptr` to a pointer parameter, though doing so here would cause undefined behavior when `read_pointer` dereferences it. The reference parameter requires a binding to an integer.
 
-### Reference members and storage
-
-```cpp
-#include <iostream>
-
-struct PointerHolder {
-    int* ptr;
-};
-
-struct ReferenceHolder {
-    int& ref;
-};
-
-int main() {
-    int value = 42;
-    PointerHolder p{&value};
-    ReferenceHolder r{value};
-    std::cout << sizeof(p) << ' ' << sizeof(r) << '\n';
-    std::cout << sizeof(r.ref) << '\n';
-}
-```
-
-Typical output on x86-64 Linux:
-
-```text
-8 8
-4
-```
-
-Why does the second line print `4` when `sizeof(r)` is `8`? The two expressions measure different objects:
-
-- `sizeof(r)` measures the entire `ReferenceHolder`, including the representation of its reference member and any padding. On this implementation, the holder occupies 8 bytes, just like `PointerHolder`.
-- `sizeof(r.ref)` measures the type of the integer that `r.ref` designates. It equals `sizeof(value)`, which is 4 bytes here.
-
-The equality `sizeof(r.ref) == sizeof(int)` is portable. Whether the two holders have the same size depends on the implementation and target ABI.
-
 !!! note "References are not inherently faster than pointers"
 
     Both forms can compile to identical instructions. Multiple pointers or references can also designate the same object, so a reference alone gives the compiler no guarantee of exclusive access. Choose the interface that expresses your intent and measure performance when it matters.
@@ -684,7 +648,6 @@ When reading an assignment, **identify the object on the left**. In the opening 
 - [Pointer declaration](https://en.cppreference.com/cpp/language/pointer) — Compare pointers to objects, functions, and class members.
 - [Reference declaration](https://en.cppreference.com/cpp/language/reference) — Check which reference types you can form and when a reference can dangle.
 - [Itanium C++ ABI, Reference Parameters](https://itanium-cxx-abi.github.io/cxx-abi/abi.html#reference-parameters) — See how a reference argument is passed across a function call.
-- [Const References and Temporary Lifetimes](../qualifiers-and-mutability/const-references-and-temporary-lifetimes.md) — Trace how long a temporary survives when you pass it through a reference parameter.
 
 [^abi]: **Application binary interface (ABI).**
 
