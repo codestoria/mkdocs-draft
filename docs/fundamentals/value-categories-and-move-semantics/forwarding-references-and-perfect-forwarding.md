@@ -489,7 +489,8 @@ Using `decltype((arg))` would give `std::string&` because the expression `arg` i
 
 ### Forwarding constructor arguments in a factory
 
-A factory often needs to pass multiple constructor arguments whose value categories differ. With a forwarding parameter pack `Args&&... args`, each deduced type in `Args` pairs with its matching argument in `args`, and the trailing `...` expands `std::forward<Args>(args)` once per argument so every argument keeps its own lvalue/rvalue status.
+A factory often needs to pass multiple constructor arguments whose value categories differ, so single-argument forwarding is no longer enough. Extending the same pattern with a forwarding parameter pack `Args&&... args` gives each argument its own deduced type in `Args`.
+Because pack expansion pairs each `Args[i]` with the matching `args[i]`, the trailing `...` expands `std::forward<Args>(args)` once per argument — so every argument keeps its own lvalue/rvalue status when passed to the constructor.
 
 ```cpp
 #include <cassert>
