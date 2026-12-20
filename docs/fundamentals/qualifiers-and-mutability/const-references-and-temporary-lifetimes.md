@@ -395,16 +395,6 @@ The first commented call illustrates the same lifetime hazard as `identity`. If 
 
 The second call shows how the rule works. `std::move(name)` is an xvalue, so `std::as_const(std::move(name))` selects the deleted overload even though `name` is still alive. The overload set distinguishes lvalues from rvalues without trying to predict how long the underlying object will live.
 
-## Borrowing and lifetime requirements
-
-A function **borrows** an object when it uses the object without taking ownership. For a `const T&` parameter, check how long the function needs access.
-
-- **During the call.** A temporary bound to a reference parameter survives until the full-expression containing the call ends. The function can read it during the call.
-- **After the call.** If the function stores or returns a reference, document which object it refers to and what can invalidate the reference. The caller must keep the object alive through the last use.
-- **Beyond the owner's lifetime.** Return an independent value if the caller needs to keep the data. A reference to an ordinary automatic local would already dangle when the caller receives it.
-
-A local `static` object survives the call, so a reference to it can remain valid after the function returns. See [Const in Function Parameters and Return Types](const-in-functions-and-returns.md) for guidance on choosing a return type.
-
 ## Common pitfalls
 
 | Mistake | Consequence | Better approach |
