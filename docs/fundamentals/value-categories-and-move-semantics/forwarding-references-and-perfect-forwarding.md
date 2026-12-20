@@ -246,7 +246,8 @@ Neither `std::move` nor `std::forward` strips `const`, and neither cast forces a
 
 ### Which declarations use forwarding references
 
-In a function template, a forwarding reference is an rvalue reference to a cv-unqualified type parameter of that function template. For example, in `template <typename T> void f(T&&);`, the pattern refers directly to `T` and adds no `const` or `volatile`.
+In a function template, a forwarding reference is an rvalue reference to a cv-unqualified type parameter of that function template.
+For example, in `template <typename T> void relay(T&& arg)` forwarding to `consume(std::forward<T>(arg))`, the parameter pattern is literally `T&&` with no `const` or `volatile`, so `T` can deduce `S&` for an lvalue or `S` for an rvalue and preserve the caller's value category.
 
 ```cpp
 #include <utility>
