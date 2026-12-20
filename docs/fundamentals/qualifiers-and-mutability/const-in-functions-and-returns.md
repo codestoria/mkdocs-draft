@@ -427,29 +427,6 @@ The example reads both `name` and `*ptr` while `profile` is alive. Suppose a cal
 
 [const-ref-return-lifetime-safety]: ../../assets/figures/fundamentals/qualifiers-and-mutability/const-in-functions-and-returns/const-ref-return-lifetime-safety.jpg
 
-## Choosing a return type
-
-| Return type | Typical contract | Main consideration |
-| --- | --- | --- |
-| `T` | A value returned to the caller | Usually the best default for computed results |
-| `const T` | Const-qualified value | Can inhibit downstream moves for class types |
-| `T&` | Mutable borrowed object | Lifetime and mutation permissions |
-| `const T&` | Read-only borrowed object | Lifetime and invalidation |
-| `T*` | Mutable object access | Nullability, ownership, and lifetime |
-| `const T*` | Read-only object access | Nullability, ownership, and lifetime |
-
-!!! note "Returning by value and ownership"
-
-    Returning by value does not necessarily give the caller ownership of the underlying data. The return type determines what the result owns.
-
-    For example, a `std::string` owns its character sequence, while a `std::string_view` (C++17) provides a non-owning view of a character sequence. Similarly, `std::span` (C++20) provides a non-owning view of a contiguous sequence of objects.
-
-    Returning a view by value does not copy the underlying data. The caller must ensure that the underlying sequence remains valid for as long as the view is used.
-
-For a borrowed result, ask whether the lookup can fail. Every `Profile` contains a string, even if the string is empty, so `const std::string&` fits `name()`. A lookup such as `find_profile(id)` may find no match. Returning `const Profile*` lets it signal that outcome with `nullptr`, which callers must check before dereferencing.
-
-Neither borrowed result transfers ownership. Document how long the result stays valid and what can invalidate it. If the caller needs an independent result, return an owning value such as `std::string`. To transfer exclusive ownership of a dynamically allocated object, consider `std::unique_ptr<T>`.
-
 ## Common pitfalls
 
 - **Overloading on top-level `const`.** For a by-value parameter, the qualifier can restrict the local parameter object without changing the function type.
