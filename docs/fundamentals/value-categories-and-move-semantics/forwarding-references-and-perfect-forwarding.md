@@ -116,9 +116,7 @@ For an lvalue of type `S`, the latter gives `S&`.
 | `relay(text)` | `S&` | `S&` | `S&` |
 | `relay(std::move(text))` | `S` | `S&&` | `S&` |
 
-Although the declared parameter types differ, `arg` refers to the same object (`text`) in both calls. In each case, the expression `arg` is an lvalue of type `S`.
-
-That is why `consume(arg)` selects `consume(S&)` both times.
+Although the declared parameter types differ, `arg` refers to the same object (`text`) in both calls. In each case, the expression `arg` is an lvalue of type `S`. That is why `consume(arg)` selects `consume(S&)` both times.
 
 ### Why `std::move` is not enough
 
