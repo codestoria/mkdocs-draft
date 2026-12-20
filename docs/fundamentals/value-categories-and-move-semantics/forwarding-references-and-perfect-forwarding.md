@@ -595,7 +595,7 @@ Move constructor
 
 **Forwarded call.** In `relay(Widget{})`, binding the prvalue to `arg` first materializes a temporary object. `std::forward<T>(arg)` then produces an xvalue referring to that object. The move constructor initializes the by-value parameter of `consume` from the temporary.
 
-Perfect forwarding preserves the lvalue/rvalue distinction, but it cannot preserve every opportunity for direct initialization from a prvalue.
+Perfect forwarding preserves the lvalue / rvalue distinction, but it cannot preserve every opportunity for direct initialization from a prvalue.
 
 ### Deduction failures and call-site differences
 
