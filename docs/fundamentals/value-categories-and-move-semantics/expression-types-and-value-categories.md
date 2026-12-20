@@ -14,7 +14,10 @@ tags:
     - **Standard baseline:** C++17 / C++20. The five-category terminology was introduced in C++11; C++17 refined the object model for prvalues.
     - **Prerequisites:** Variables, expressions, references, function declarations, and basic function overloading.
 
-Two properties of a C++ expression matter when you bind a reference or select an overload. Its **type** tells you what kind of entity or value you are working with. Its **value category** describes how the expression identifies an entity or produces a result.
+Two properties of a C++ expression matter when you bind a reference or select an overload:
+
+- **Type** Tells you what kind of entity or value you are working with.
+- **Value category** Describes how the expression identifies an entity or produces a result.
 
 The three calls below pass the same string to `inspect`. Which overload does each call select?
 
