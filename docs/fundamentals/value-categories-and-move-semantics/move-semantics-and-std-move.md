@@ -1011,4 +1011,3 @@ Keep these three rules in mind during code review.
 - [Explicitly defaulted functions (`[dcl.fct.def.default]`)](https://timsong-cpp.github.io/cppwp/n4861/dcl.fct.def.default) — Review defaulting, implicit definitions, and user-provided functions.
 - [Exception specifications (`[except.spec]`)](https://timsong-cpp.github.io/cppwp/n4861/except.spec) — Review implicit exception specifications for defaulted operations.
 - [The rule of three, five, and zero](https://en.cppreference.com/cpp/language/rule_of_three) — Compare designs that manage a resource directly with those that delegate ownership to members.
-- [Const in Function Parameters and Return Types](../qualifiers-and-mutability/const-in-functions-and-returns.md#returning-const-by-value) — See why returning a `const` value can change which assignment operator runs.
