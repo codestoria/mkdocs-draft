@@ -350,6 +350,8 @@ The same reasoning applies to parameter types such as `std::unique_ptr<T>&&` and
 
 ### Explicit template arguments at the call site
 
+Compare calling the same forwarding-reference template with deduced arguments against explicit template arguments:
+
 ```cpp
 template <typename T>
 void f(T&&) {}
