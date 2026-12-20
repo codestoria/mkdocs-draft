@@ -16,8 +16,8 @@ tags:
 
 Two properties of a C++ expression matter when you bind a reference or select an overload:
 
-- **Type** Tells you what kind of entity or value you are working with.
-- **Value category** Describes how the expression identifies an entity or produces a result.
+- **Type**: Tells you what kind of entity or value you are working with.
+- **Value category**: Describes how the expression identifies an entity or produces a result.
 
 The three calls below pass the same string to `inspect`. Which overload does each call select?
 
