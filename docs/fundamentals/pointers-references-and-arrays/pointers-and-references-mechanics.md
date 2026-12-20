@@ -464,7 +464,7 @@ Each `local` is destroyed as its function returns. Reading the integer through e
 
     Once the target's storage duration ends, a pointer to that storage becomes invalid. In C++17 and C++20, dereferencing that invalid pointer has undefined behavior. Even comparing its value with `nullptr` has implementation-defined behavior.
 
-A reference requires a target when it binds, but the target can be destroyed before the next use. When a function **borrows** an object, it uses that object without taking ownership. If the function returns a pointer or reference to it, callers need to know [how long the result remains valid](#returning-a-reference-or-a-pointer).
+A reference requires a target when it binds, but the target can be destroyed before the next use. When a function **borrows** an object, it uses that object without taking ownership. If the function returns a pointer or reference to it, callers need to know how long the result remains valid.
 
 ## Assembly and ABI perspective
 
