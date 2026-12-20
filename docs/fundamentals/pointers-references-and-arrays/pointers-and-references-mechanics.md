@@ -294,7 +294,7 @@ Output:
 
 There are four distinct objects here. The pointer `ppp` stores the address of `pp`, which stores the address of `p`. Finally, `p` stores the address of `value`. The addresses in the diagram are illustrative.
 
-[![Multiple levels of pointer indirection][multiple-pointer-indirection]][multiple-pointer-indirection]
+[![ppp points to pp, pp points to p, and p points to value. Three dereferences change value from 42 to 100 without changing any pointer.][multiple-pointer-indirection]][multiple-pointer-indirection]
 
 [multiple-pointer-indirection]: ../../assets/figures/fundamentals/pointers-references-and-arrays/pointers-and-references-mechanics/multiple-pointer-indirection.jpg
 
@@ -424,6 +424,10 @@ Output:
 ```
 
 Here `++ref` is equivalent to `++items[0]`. It changes the first integer from `10` to `11`. The reference has no independent address value to advance. The expression `++p` advances the pointer to `items[1]`, so `*p` reads `20` while `ref` still names the first element.
+
+[![Initially, p points to the first element and ref names it. ++ref changes that element from 10 to 11. ++p moves p to the second element, whose value is 20.][pointer-and-reference-increments]][pointer-and-reference-increments]
+
+[pointer-and-reference-increments]: ../../assets/figures/fundamentals/pointers-references-and-arrays/pointers-and-references-mechanics/pointer-and-reference-increments.jpg
 
 If `ref` were an `int*&` bound to `p`, then `++ref` would advance `p` itself. In either case, the binding stays fixed. The type of the object that `ref` names determines what the increment does.
 
