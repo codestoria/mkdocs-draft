@@ -22,7 +22,7 @@ const int& existing = value;
 const int& temporary = value + 1;
 ```
 
-The reference `existing` aliases `value`, so it will read `20`. The addition produced a separate result when `temporary` was initialized, so that reference will still read `11`. What keeps the result alive after the semicolon?
+The reference `existing` aliases `value`, so it reads `20` after the change. The expression `value + 1` produces a separate result when `temporary` is initialized. That result remains `11`. What keeps it alive after the semicolon?
 
 ## What you'll learn
 
@@ -114,6 +114,8 @@ For the ordinary `int` examples below, a const lvalue reference accepts more ini
 | Literal `42` | No | Yes |
 | Prvalue expression `x + 1` | No | Yes |
 | `double` lvalue requiring conversion | No | Yes, through a converted temporary |
+
+In the following diagram, `T` stands for `int`. When `const int&` binds to the literal `42` or to the result of converting `9.75` to `9`, the materialized temporary has type `const int`.
 
 [![C++ Reference Binding: T& vs const T& Rules][cpp-reference-binding]][cpp-reference-binding]
 
@@ -343,7 +345,7 @@ Why is `s` safe with the same initializer? `std::move` itself moves nothing. Her
 
 Unlike `T& const`, `const T&&` is valid syntax. It declares an rvalue reference to const-qualified `T`, not a const-qualified reference.
 
-For a fixed, cv-unqualified object type `T`, it can bind to compatible rvalues but cannot bind directly to lvalues of the same type. It is not a forwarding reference. Conversions may produce a temporary from a different-type lvalue.
+For a fixed, cv-unqualified object type `T`, a `const T&&` can bind to compatible rvalues but cannot bind directly to lvalues of the same type. It is not a forwarding reference. An implicit conversion can create a temporary from an lvalue of a different type.
 
 The name of an rvalue-reference variable is an lvalue expression in ordinary argument contexts. Applying `std::move` to that name preserves `const`, so the result cannot bind to a conventional move constructor taking `T&&`. See [Move Semantics and `std::move`](../value-categories-and-move-semantics/move-semantics-and-std-move.md).
 
@@ -354,10 +356,13 @@ One practical use of `const T&&` is to reject rvalues in an overload set.
 `std::as_const`, available since C++17 in `<utility>`, provides a const lvalue reference to an existing lvalue. These simplified declarations show how it handles rvalues.
 
 ```cpp
-template<class T>
+// Simplified declarations.
+#include <type_traits>
+
+template <class T>
 constexpr std::add_const_t<T>& as_const(T& t) noexcept;
 
-template<class T>
+template <class T>
 void as_const(const T&&) = delete;
 ```
 
@@ -397,12 +402,10 @@ The second call shows how the rule works. `std::move(name)` is an xvalue, so `st
 
 ## Common pitfalls
 
-| Mistake | Consequence | Better approach |
-| --- | --- | --- |
-| Assuming `const T&` creates a snapshot | Changes through another alias remain visible | Copy by value when a snapshot is required |
-| Assuming every const reference extends lifetime | Dangling references and possible undefined behavior | Trace the initializer and original object's lifetime |
-| Returning a reference to a local object with automatic storage duration | Dangling reference | Return by value |
-| Casting away constness to write | Undefined behavior if the modified object is actually const | Preserve const correctness across the API |
+- **Treating a `const T&` as a snapshot.** Changes to the object through another alias remain visible. Copy the value if you need a snapshot.
+- **Assuming every const reference extends a temporary's lifetime.** Trace the initializer to see when the temporary is destroyed. Reading through a dangling reference can cause undefined behavior.
+- **Returning a reference to a local object with automatic storage duration.** The object is destroyed when the function returns, leaving the reference dangling. Return by value instead.
+- **Casting away `const` to write to an object.** Modifying an object originally defined as `const` has undefined behavior. If a function needs to modify its argument, take a non-const reference.
 
 Constness is also not automatically deep or transitive through pointer members, and it does not imply thread safety. Those issues become important when designing const member functions and concurrent APIs.
 
