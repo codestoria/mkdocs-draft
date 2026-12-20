@@ -632,7 +632,8 @@ To work around braced-init-list deduction failures, pass a typed argument (such 
 
 Overload sets and bit-fields have similar limits and may require explicit type information or a copied value, as covered in the companion article.
 
-Literal `0` also behaves differently across a wrapper: in a direct call it can act as a null pointer constant, whereas forwarding it as an `int` loses that conversion and can fail to match a pointer parameter. Pass `nullptr` instead.
+Literal `0` also behaves differently across a wrapper: in a direct call it can act as a null pointer constant, whereas forwarding it as an `int` loses that conversion and can fail to match a pointer parameter.
+To avoid this ambiguity, pass `nullptr` instead.
 
 These examples show that perfect forwarding cannot reproduce every direct function call.
 
