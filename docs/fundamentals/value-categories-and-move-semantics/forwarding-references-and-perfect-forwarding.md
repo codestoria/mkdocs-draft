@@ -244,7 +244,7 @@ Neither `std::move` nor `std::forward` strips `const`, and neither cast forces a
 
 ## Recognizing forwarding references
 
-### Which declarations use forwarding references?
+### Which declarations use forwarding references
 
 In a function template, a forwarding reference is an rvalue reference to a cv-unqualified type parameter of that function template. For example, in `template <typename T> void f(T&&);`, the pattern refers directly to `T` and adds no `const` or `volatile`.
 
@@ -279,7 +279,7 @@ The parameter type of `generic`, however, depends on the template argument `T`. 
 | `generic(42)` | `int` | `int&&` |
 | `generic(std::move(x))` | `int` | `int&&` |
 
-### Why doesn't `const T&&` qualify?
+### Why `const T&&` does not qualify
 
 ```cpp
 template <typename T>
@@ -305,7 +305,7 @@ For `const int cx = 20;`, both calls below start with the same const lvalue.
 
     The same restriction applies to `volatile T&&` and `const volatile T&&`.
 
-### Why doesn't `std::vector<T>&&` qualify?
+### Why `std::vector<T>&&` does not qualify
 
 ```cpp
 #include <utility>
@@ -344,7 +344,7 @@ The key difference is **what the compiler is deducing**.
 
 The same reasoning applies to parameter types such as `std::unique_ptr<T>&&` and `std::pair<T, U>&&`.
 
-### What if the caller specifies `T` explicitly?
+### Explicit template arguments at the call site
 
 ```cpp
 template <typename T>
@@ -404,7 +404,7 @@ int main() {
 
 In `Box<int&>::set`, no template deduction happens at the call site because `T` is already fixed as `int&`. Reference collapsing turns `T&&` (`int& &&`) into `int&` when the specialization is instantiated. As a result, `set` accepts lvalues even though its parameter is not a forwarding reference.
 
-### What about `auto&&`?
+### Forwarding with `auto&&`
 
 For ordinary expression initializers, `auto&&` follows the same deduction principle as a forwarding reference parameter.
 
