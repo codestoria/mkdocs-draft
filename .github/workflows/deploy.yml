@@ -4,9 +4,9 @@ on:
   push:
     branches:
       - main
-    # paths:
-    #   - "docs/**, translations/**, scripts/**, tests/**"
-    #   - ".github/workflows/deploy.yml"
+    paths:
+      - "docs/**, translations/**, scripts/**, tests/**"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 permissions:
