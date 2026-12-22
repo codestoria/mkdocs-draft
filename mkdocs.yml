@@ -95,6 +95,11 @@ markdown_extensions:
       permalink: true
 extra_css:
   - stylesheets/extra.css
+  - https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js
+  - https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js
+  - javascripts/math-render.js
 nav:
   - Home: index.md
   - C++ Fundamentals: fundamentals/
