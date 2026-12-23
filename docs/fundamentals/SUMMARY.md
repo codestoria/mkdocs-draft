@@ -1,4 +1,0 @@
-- [Overview](index.md)
-- [Pointers, References, and Arrays](pointers-references-and-arrays/)
-- [Qualifiers and Mutability](qualifiers-and-mutability/)
-- [Value Categories and Move Semantics](value-categories-and-move-semantics/)

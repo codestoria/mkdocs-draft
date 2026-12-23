@@ -1,20 +1,13 @@
 [project]
-name = "cpp-folio"
+name = "learn-cpp-docs"
 version = "0.1.0"
-description = "A bilingual C++ learning site built with MkDocs."
+description = "LearnCpp Chinese documentation site built with MkDocs Material."
 requires-python = ">=3.12,<3.13"
 dependencies = [
-  "mkdocs-material>=9.6,<10",
-  "mkdocs-static-i18n>=1.2,<2",
-  "mkdocs-literate-nav>=0.6,<1",
-  "mkdocs-git-revision-date-localized-plugin>=1.4,<2",
-  "beautifulsoup4>=4.12,<5",
-  "weasyprint>=65,<70",
+  "mkdocs==1.6.1",
+  "mkdocs-material==9.6.14",
+  "mkdocs-awesome-pages-plugin==2.10.1",
 ]
 
 [tool.uv]
 package = false
-
-[[tool.uv.index]]
-url = "https://pypi.org/simple"
-default = true

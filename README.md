@@ -1,148 +1,74 @@
-<p align="center">
-  <img src="assets/images/cpp-folio-banner-dark.jpg" alt="C++ Folio" width="100%" />
-</p>
+<div align="center">
+  <img src="assets/learncpp-cover.svg" alt="LearnCpp 中文教程：从基础语法到现代 C++" width="100%">
+  <br><br>
+  <a href="https://codestoria.github.io/learn-cpp/"><strong>打开在线教程</strong></a>
+  <br><br>
+  <a href="https://github.com/codestoria/learn-cpp/actions/workflows/deploy.yml"><img src="https://github.com/codestoria/learn-cpp/actions/workflows/deploy.yml/badge.svg" alt="Deploy documentation"></a>
+  <img src="https://img.shields.io/github/stars/codestoria/learn-cpp?style=flat-square" alt="GitHub stars">
+  <img src="https://img.shields.io/github/last-commit/codestoria/learn-cpp?style=flat-square" alt="Last commit">
+  <img src="https://img.shields.io/badge/C%2B%2B-学习资料-00599C?style=flat-square&logo=c%2B%2B" alt="C++ learning materials">
+</div>
 
-<h1 align="center">C++ Folio</h1>
+# LearnCpp 中文教程
 
-<p align="center">
-  <a href="https://github.com/codestoria/cpp-folio/actions/workflows/deploy.yml">
-    <img src="https://github.com/codestoria/cpp-folio/actions/workflows/deploy.yml/badge.svg?branch=main" alt="部署文档" />
-  </a>
-  <br />
-  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12" />
-  <img src="https://img.shields.io/badge/MkDocs-Material-526CFE" alt="MkDocs Material" />
-  <img src="https://img.shields.io/badge/Languages-English%20%7C%20%E4%B8%AD%E6%96%87-00897B" alt="语言" />
-</p>
+**一份按学习路径整理的 C++ 中文资料。** 从开发环境、基本语法开始，逐步学习类型、函数、类、标准库与现代 C++ 特性。
 
-<p align="center">
-  使用 MkDocs Material 构建的中英双语 C++ 学习网站。
-</p>
+课程内容以 [LearnCpp](https://www.learncpp.com/) 为主要来源：部分课程直接翻译原文，部分课程则综合参考相关原文后进行归纳、改写和补充。这里的中文表达与术语整理面向中文读者，建议结合 [LearnCpp 英文原文](https://www.learncpp.com/) 对照阅读。本项目由社区独立维护，并非 LearnCpp 官方中文版本。
 
-<p align="center">
-  📖 <a href="https://codestoria.github.io/cpp-folio/">English Site</a>
-  &nbsp;|&nbsp;
-  📖 <a href="https://codestoria.github.io/cpp-folio/zh/">简体中文站点</a>
-</p>
+网站由 [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) 构建。目录覆盖 35 个章节与附录、356 个课程条目；部分课程文件尚待补充正文。
 
----
+## 开始学习
 
-## 内容概览
+- **[阅读在线教程](https://codestoria.github.io/learn-cpp/)**：浏览按章节组织的课程目录。
+- **[从第 0 章开始](https://codestoria.github.io/learn-cpp/00-introduction-getting-started/0.1-introduction-to-these-tutorials/)**：了解教程与 C++ 开发流程。
+- **[查看全部章节](learncpp-zh/index.md)**：在仓库中直接阅读 Markdown 源文件。
 
-本项目涵盖：
+## 内容来源与整理方式
 
-- C++ 基础
-- 面向对象编程
-- 现代 C++ 特性
-- 标准模板库（STL）
-- 常见面试题
+本仓库不是逐篇完全一致的官方译本。课程编排和核心讲解主要依据 LearnCpp 原文，具体内容可能是直接翻译，也可能是从相关课程中综合整理后再翻译和改写；章节中的说明、术语和示例也会随中文整理而调整。原文请参阅 [LearnCpp](https://www.learncpp.com/)。
 
-## 本地运行
+## 课程内容
 
-项目需要 Python 3.12，使用 `uv` 管理环境。
+| 学习阶段 | 主题 |
+| --- | --- |
+| 入门 | 开发环境、程序结构、变量、基本类型与控制流 |
+| 语言基础 | 函数、作用域、类型转换、运算符、引用与指针 |
+| 类型与标准库 | 枚举、结构体、类、数组、字符串、容器与算法 |
+| 进阶 C++ | 模板、移动语义、智能指针、继承、多态、异常与输入输出 |
+| 附录 | C++ 标准更新、补充专题及旧版文章 |
 
-1. 安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)。
-2. 安装依赖并启动本地开发服务器：
+## 在本地预览
+
+需要 Python 3.12 和 [uv](https://docs.astral.sh/uv/)：
 
 ```bash
+git clone https://github.com/codestoria/learn-cpp.git
+cd learn-cpp
 uv sync --locked
 uv run --locked mkdocs serve
 ```
 
-在浏览器中打开终端显示的本地地址。
+浏览器打开终端显示的本地地址即可。修改 `learncpp-zh/` 下的 Markdown 后，页面会自动刷新。
 
-构建静态站点：
+生成静态站点：
 
 ```bash
 uv run --locked mkdocs build --strict
 ```
 
-生成的文件位于 `site/`。如果部署到其他位置，请将 `mkdocs.yml` 中的 `site_url` 改为对应的公开地址和基础路径。
+## 项目结构
 
-运行测试：
-
-```bash
-uv run --locked python -m unittest discover -s tests -v
+```text
+learn-cpp/
+├── assets/                 # 仓库首页封面等资源
+├── learncpp-zh/
+│   ├── index.md            # MkDocs 首页与总课程导航
+│   ├── 00-.../index.md     # 各章目录
+│   └── ...                 # 课程 Markdown
+├── mkdocs.yml
+└── pyproject.toml
 ```
 
-## PDF 电子书
+## 参与整理
 
-可以从[站点的 PDF 下载页面](https://codestoria.github.io/cpp-folio/zh/ebook/)下载中英文电子书。
-
-如需在本地生成两种语言的 PDF，请安装 Node.js、npm、WeasyPrint 所需的系统库，以及 Noto Sans CJK 等中文字体，然后运行：
-
-```bash
-npm ci
-uv sync --locked
-uv run --locked python scripts/build_pdf.py
-```
-
-脚本会先以严格模式重新构建站点，然后将 PDF 输出到 `ebooks/` 和 `site/ebooks/`。脚本使用 `node_modules` 中的 Mermaid CLI 渲染图表，GitHub Actions 部署时也使用同一构建流程。之后单独运行 `mkdocs build` 或 `mkdocs serve` 会重新构建站点，站点中不再包含 PDF；重新运行 PDF 脚本即可生成带下载文件的静态站点。
-
-## 维护内容
-
-站点内容位于 `docs/`。
-
-| 语言 | 文件命名 | 路由 |
-| --- | --- | --- |
-| 英文 | `index.md`、`article.md` | 根路径 |
-| 中文 | `index.zh.md`、`article.zh.md` | `/zh/` |
-
-页面缺少中文翻译时，会自动回退到英文版本。
-
-导航规则：
-
-- 顶层章节列表在 `mkdocs.yml` 中定义。
-- 各章节的 `SUMMARY.md` 控制页面顺序和子章节。
-- 导航条目使用英文标题和不带语言后缀的路径。
-- 中文导航标题保存在 `translations/zh/` 下的 YAML 文件中。
-- 标签翻译保存在 `translations/tags/zh.yml` 中。
-
-新增文章示例：
-
-1. 在 `docs/fundamentals/SUMMARY.md` 中添加 `- [New article](new-article.md)`。
-2. 在 `docs/fundamentals/new-article.md` 中编写英文内容。
-3. 在 `docs/fundamentals/new-article.zh.md` 中编写中文内容。
-4. 在 `translations/zh/` 下的 YAML 文件中添加导航标题的中文翻译。
-
-新增子章节时，在父级 `SUMMARY.md` 中链接对应目录，然后在该目录下添加 `SUMMARY.md`。新增顶层章节时，还需要在 `mkdocs.yml` 中添加条目。
-
-## 格式化
-
-安装 `uv`、Node.js 和 npm 后，在项目根目录运行：
-
-```bash
-python3 scripts/format.py
-```
-
-仅检查格式，不修改文件：
-
-```bash
-python3 scripts/format.py --check
-```
-
-格式化脚本使用固定版本的工具，首次运行时可能需要下载依赖。
-
-以下内容不会被格式化：
-
-- Markdown 文件
-- 图片
-- 锁文件
-- 生成目录
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-```python
-uv run --locked python -m unittest discover -s tests -v
-```
-
+欢迎通过 Issue 或 Pull Request 反馈错字、术语、链接和内容问题。新增或调整课程时，请保留现有 MkDocs Markdown 格式，并确保章节索引能找到对应课程。
