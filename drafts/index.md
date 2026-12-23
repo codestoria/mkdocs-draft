@@ -1,12 +1,15 @@
+---
+title: LearnCpp 中文教程
+---
+
+# LearnCpp 中文教程
+
+系统、循序渐进地学习现代 C++。
+
+[开始第 0 章](00-introduction-getting-started/0.1-introduction-to-these-tutorials.md){ .md-button .md-button--primary }
+[浏览全部章节](#course-nav){ .md-button }
+
 <a id="course-nav"></a>
-
-# LearnCpp 中文课程导航
-
-这份非官方中文目录按 [LearnCpp](https://www.learncpp.com/) 的阅读顺序编排，收录 **35 个章节与附录，共 356 节课**。
-
-> **当前进度**　中文目录已整理完成，所有课程文件均为空白占位。若要阅读英文教程，可从 Alex 撰写的 [第 0.1 节 · 教程导读](https://www.learncpp.com/cpp-tutorial/introduction-to-these-tutorials/) 开始。
-
-点击下方分类跳转，展开章节后点击课名即可打开本地 Markdown 文件。
 
 [基础与函数](#basics) · [复合类型与类](#types) · [容器与内存](#containers) · [函数进阶与面向对象](#advanced) · [附录](#appendices)
 
@@ -14,7 +17,7 @@
 
 ## 基础与函数
 
-<details>
+<details markdown="1">
 <summary><strong>第 0 章 · 入门与开发环境</strong>（13 节）</summary>
 
 - [0.1 · 教程导读](./00-introduction-getting-started/0.1-introduction-to-these-tutorials.md)
@@ -33,7 +36,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 1 章 · C++ 基础</strong>（12 节）</summary>
 
 - [1.1 · 语句与程序结构](./01-cpp-basics/1.1-statements-and-the-structure-of-a-program.md)
@@ -51,7 +54,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 2 章 · 函数与文件</strong>（14 节）</summary>
 
 - [2.1 · 函数简介](./02-cpp-basics-functions-and-files/2.1-introduction-to-functions.md)
@@ -71,7 +74,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 3 章 · 调试 C++ 程序</strong>（11 节）</summary>
 
 - [3.1 · 语法错误与语义错误](./03-debugging-cpp-programs/3.1-syntax-and-semantic-errors.md)
@@ -88,7 +91,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 4 章 · 基本数据类型</strong>（13 节）</summary>
 
 - [4.1 · 基本数据类型简介](./04-fundamental-data-types/4.1-introduction-to-fundamental-data-types.md)
@@ -107,23 +110,23 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 5 章 · 常量与字符串</strong>（10 节）</summary>
 
 - [5.1 · 常量变量（具名常量）](./05-constants-and-strings/5.1-constant-variables-named-constants.md)
 - [5.2 · 字面量](./05-constants-and-strings/5.2-literals.md)
-- [5.3 · 十进制、二进制、十六进制与八进制](./05-constants-and-strings/5.3-numeral-systems-decimal-binary-hexadecimal-and-octal.md)
-- [5.4 · as-`if` 规则与编译期优化](./05-constants-and-strings/5.4-the-as-if-rule-and-compile-time-optimization.md)
+- [5.3 · 进制：十进制、二进制、十六进制与八进制](./05-constants-and-strings/5.3-numeral-systems-decimal-binary-hexadecimal-and-octal.md)
+- [5.4 · as-if 规则与编译时优化](./05-constants-and-strings/5.4-the-as-if-rule-and-compile-time-optimization.md)
 - [5.5 · 常量表达式](./05-constants-and-strings/5.5-constant-expressions.md)
 - [5.6 · `constexpr` 变量](./05-constants-and-strings/5.6-constexpr-variables.md)
 - [5.7 · `std::string` 简介](./05-constants-and-strings/5.7-introduction-to-std-string.md)
 - [5.8 · `std::string_view` 简介](./05-constants-and-strings/5.8-introduction-to-std-string-view.md)
-- [5.9 · `std::string_view`（第 2 部分）](./05-constants-and-strings/5.9-std-string-view-part-2.md)
+- [5.9 · `std::string_view`（续）](./05-constants-and-strings/5.9-std-string-view-part-2.md)
 - [5.x · 总结与测验](./05-constants-and-strings/5.x-chapter-5-summary-and-quiz.md)
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 6 章 · 运算符</strong>（9 节）</summary>
 
 - [6.1 · 运算符优先级与结合性](./06-operators/6.1-operator-precedence-and-associativity.md)
@@ -138,7 +141,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 O 章 · 位操作</strong>（4 节，选读）</summary>
 
 - [O.1 · 位标志与 `std::bitset`](./o-bit-manipulation/o.1-bit-flags-and-bit-manipulation-via-std-bitset.md)
@@ -148,7 +151,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 7 章 · 作用域、存储期与链接属性</strong>（15 节）</summary>
 
 - [7.1 · 复合语句（块）](./07-scope-duration-and-linkage/7.1-compound-statements-blocks.md)
@@ -169,7 +172,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 8 章 · 控制流</strong>（16 节）</summary>
 
 - [8.1 · 控制流简介](./08-control-flow/8.1-control-flow-introduction.md)
@@ -191,7 +194,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 9 章 · 错误检测与处理</strong>（7 节）</summary>
 
 - [9.1 · 代码测试入门](./09-error-detection-and-handling/9.1-introduction-to-testing-your-code.md)
@@ -204,7 +207,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 10 章 · 类型转换、类型别名与类型推导</strong>（10 节）</summary>
 
 - [10.1 · 隐式类型转换](./10-type-conversion-type-aliases-and-type-deduction/10.1-implicit-type-conversion.md)
@@ -220,7 +223,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 11 章 · 函数重载与函数模板</strong>（11 节）</summary>
 
 - [11.1 · 函数重载简介](./11-function-overloading-and-function-templates/11.1-introduction-to-function-overloading.md)
@@ -237,7 +240,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 F 章 · <code>constexpr</code> 函数</strong>（5 节）</summary>
 
 - [F.1 · `constexpr` 函数](./f-constexpr-functions/f.1-constexpr-functions.md)
@@ -254,13 +257,13 @@
 
 ## 复合类型与类
 
-<details>
+<details markdown="1">
 <summary><strong>第 12 章 · 复合类型：引用与指针</strong>（16 节）</summary>
 
 - [12.1 · 复合数据类型简介](./12-compound-types-references-and-pointers/12.1-introduction-to-compound-data-types.md)
 - [12.2 · 值类别（左值与右值）](./12-compound-types-references-and-pointers/12.2-value-categories-lvalues-and-rvalues.md)
 - [12.3 · 左值引用](./12-compound-types-references-and-pointers/12.3-lvalue-references.md)
-- [12.4 · 对常量的左值引用](./12-compound-types-references-and-pointers/12.4-lvalue-references-to-const.md)
+- [12.4 · 对 `const` 对象的左值引用](./12-compound-types-references-and-pointers/12.4-lvalue-references-to-const.md)
 - [12.5 · 按左值引用传递](./12-compound-types-references-and-pointers/12.5-pass-by-lvalue-reference.md)
 - [12.6 · 按常量左值引用传递](./12-compound-types-references-and-pointers/12.6-pass-by-const-lvalue-reference.md)
 - [12.7 · 指针简介](./12-compound-types-references-and-pointers/12.7-introduction-to-pointers.md)
@@ -276,7 +279,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 13 章 · 复合类型：枚举与结构体</strong>（17 节）</summary>
 
 - [13.1 · 用户定义类型简介](./13-compound-types-enums-and-structs/13.1-introduction-to-program-defined-user-defined-types.md)
@@ -299,7 +302,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 14 章 · 类入门</strong>（18 节）</summary>
 
 - [14.1 · 面向对象编程简介](./14-introduction-to-classes/14.1-introduction-to-object-oriented-programming.md)
@@ -323,7 +326,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 15 章 · 深入理解类</strong>（11 节）</summary>
 
 - [15.1 · 隐式 `this` 指针与链式调用](./15-more-on-classes/15.1-the-hidden-this-pointer-and-member-function-chaining.md)
@@ -346,7 +349,7 @@
 
 ## 容器与内存
 
-<details>
+<details markdown="1">
 <summary><strong>第 16 章 · 动态数组：<code>std::vector</code></strong>（13 节）</summary>
 
 - [16.1 · 容器与数组简介](./16-dynamic-arrays-std-vector/16.1-introduction-to-containers-and-arrays.md)
@@ -365,7 +368,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 17 章 · 定长数组：<code>std::array</code> 与 C 风格数组</strong>（14 节）</summary>
 
 - [17.1 · `std::array` 简介](./17-fixed-size-arrays-std-array-and-c-style-arrays/17.1-introduction-to-std-array.md)
@@ -385,7 +388,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 18 章 · 迭代器与算法</strong>（4 节，原站仍在编写）</summary>
 
 - [18.1 · 用选择排序排列数组](./18-iterators-and-algorithms/18.1-sorting-an-array-using-selection-sort.md)
@@ -395,7 +398,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 19 章 · 动态内存分配</strong>（5 节，原站仍在编写）</summary>
 
 - [19.1 · 用 `new` 和 `delete` 管理动态内存](./19-dynamic-allocation/19.1-dynamic-memory-allocation-with-new-and-delete.md)
@@ -412,7 +415,7 @@
 
 ## 函数进阶与面向对象
 
-<details>
+<details markdown="1">
 <summary><strong>第 20 章 · 函数进阶</strong>（8 节）</summary>
 
 - [20.1 · 函数指针](./20-functions/20.1-function-pointers.md)
@@ -426,7 +429,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 21 章 · 运算符重载</strong>（16 节）</summary>
 
 - [21.1 · 运算符重载简介](./21-operator-overloading/21.1-introduction-to-operator-overloading.md)
@@ -448,7 +451,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 22 章 · 移动语义与智能指针</strong>（8 节）</summary>
 
 - [22.1 · 智能指针与移动语义简介](./22-move-semantics-and-smart-pointers/22.1-introduction-to-smart-pointers-and-move-semantics.md)
@@ -462,7 +465,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 23 章 · 对象之间的关系</strong>（8 节）</summary>
 
 - [23.1 · 对象关系简介](./23-object-relationships/23.1-object-relationships.md)
@@ -476,7 +479,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 24 章 · 继承</strong>（10 节）</summary>
 
 - [24.1 · 继承简介](./24-inheritance/24.1-introduction-to-inheritance.md)
@@ -492,7 +495,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 25 章 · 虚函数</strong>（12 节）</summary>
 
 - [25.1 · 用基类指针与引用访问派生类对象](./25-virtual-functions/25.1-pointers-and-references-to-the-base-class-of-derived-objects.md)
@@ -510,7 +513,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 26 章 · 模板与类</strong>（7 节）</summary>
 
 - [26.1 · 模板类](./26-templates-and-classes/26.1-template-classes.md)
@@ -523,7 +526,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 27 章 · 异常</strong>（11 节）</summary>
 
 - [27.1 · 为什么需要异常](./27-exceptions/27.1-the-need-for-exceptions.md)
@@ -540,7 +543,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>第 28 章 · 输入与输出</strong>（7 节）</summary>
 
 - [28.1 · 输入输出流](./28-input-and-output-i-o/28.1-input-and-output-i-o-streams.md)
@@ -561,7 +564,7 @@
 
 附录 D 沿用旧版课号。与第 21、22 章同号的条目指向不同的文章。
 
-<details>
+<details markdown="1">
 <summary><strong>附录 A · 补充专题</strong>（4 节）</summary>
 
 - [A.1 · 静态库与动态库](./appendix-a-miscellaneous-subjects/a.1-static-and-dynamic-libraries.md)
@@ -571,7 +574,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>附录 B · C++ 标准更新</strong>（5 节）</summary>
 
 - [B.1 · C++11 简介](./appendix-b-cpp-updates/b.1-introduction-to-cpp11.md)
@@ -582,14 +585,14 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>附录 C · 结语</strong>（1 节）</summary>
 
 - [C.1 · 结束了吗？](./appendix-c-the-end/c.1-the-end.md)
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><strong>附录 D · 已弃用的文章</strong>（11 节）</summary>
 
 - [21.1 · 标准库](./appendix-d-deprecated-articles/21.1-the-standard-library.md)
